@@ -1,10 +1,19 @@
-# Forgeport GameBridge &amp; delivery examples
+<p align="center">
+  <img src="assets/forgeport-mark.svg" width="72" height="72" alt="Forgeport" />
+</p>
+<h1 align="center">Forgeport</h1>
+<p align="center">GameBridge &amp; delivery-queue examples</p>
+<p align="center">
+  <a href="https://forgeport.net">forgeport.net</a> ·
+  <a href="https://docs.forgeport.net">docs</a> ·
+  <a href="https://docs.forgeport.net/docs/porting-guide">porting guide</a>
+</p>
 
-Reference code for wiring a Lineage 2 server into [Forgeport](https://forgeport.net) — a hosted
-storefront and in-game delivery platform for private servers. This repo exists so the code is
-readable and cloneable without an account, not just printed on a doc page.
+---
 
-Docs: [docs.forgeport.net](https://docs.forgeport.net)
+Reference code for wiring a Lineage 2 server into Forgeport — a hosted storefront and in-game
+delivery platform for private servers. This repo exists so the code is readable and cloneable
+without an account, not just printed on a doc page.
 
 ## What's here
 

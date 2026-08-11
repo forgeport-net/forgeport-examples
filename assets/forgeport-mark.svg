@@ -1,0 +1,11 @@
+<svg width="96" height="96" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forgeport">
+  <defs>
+    <linearGradient id="forgeport-mark-gradient" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4ad63" />
+      <stop offset="1" stop-color="#b96e26" />
+    </linearGradient>
+  </defs>
+  <path d="M16 2 28 9v14l-12 7-12-7V9Z" stroke="url(#forgeport-mark-gradient)" stroke-width="1.6" fill="#14120f" />
+  <path d="M16 8c-5 0-7 4-7 8 0 5 3 8 7 8s7-3 7-8" stroke="url(#forgeport-mark-gradient)" stroke-width="2.1" stroke-linecap="round" />
+  <circle cx="16" cy="16" r="2.4" fill="#f2c94c" />
+</svg>
