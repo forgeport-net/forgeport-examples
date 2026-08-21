@@ -34,6 +34,17 @@ without an account, not just printed on a doc page.
   that are silent from the portal side — test every capability end-to-end, in the game client,
   before you sell through it.
 
+## Further reading
+
+The mechanics behind this code, written up as standalone guides on
+[docs.forgeport.net](https://docs.forgeport.net/docs/guides):
+
+- [Delivering items on L2Off without touching the game tables](https://docs.forgeport.net/docs/guides/l2off-delivery-without-touching-tables) —
+  why the `portal_delivery` queue in this repo exists at all
+- [Why a donation panel breaks when the player is online](https://docs.forgeport.net/docs/guides/donation-panel-online-player) —
+  the idempotency journal the `GameBridge` examples are built around
+- [What a donation panel actually costs](https://docs.forgeport.net/docs/guides/donation-panel-real-cost)
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Use this code in your own server, modified however you need.
