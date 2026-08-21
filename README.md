@@ -44,6 +44,8 @@ The mechanics behind this code, written up as standalone guides on
 - [Why a donation panel breaks when the player is online](https://docs.forgeport.net/docs/guides/donation-panel-online-player) —
   the idempotency journal the `GameBridge` examples are built around
 - [What a donation panel actually costs](https://docs.forgeport.net/docs/guides/donation-panel-real-cost)
+- [Choosing a donation panel for a Lineage 2 server](https://docs.forgeport.net/docs/guides/choosing-a-lineage-2-donation-panel) —
+  where code like this fits among the options
 
 ## License
 
