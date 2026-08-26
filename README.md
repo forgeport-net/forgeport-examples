@@ -2,51 +2,65 @@
   <img src="assets/forgeport-mark.svg" width="72" height="72" alt="Forgeport" />
 </p>
 <h1 align="center">Forgeport</h1>
-<p align="center">GameBridge &amp; delivery-queue examples</p>
+<p align="center">L2J integrations and L2Off delivery-queue examples</p>
 <p align="center">
   <a href="https://forgeport.net">forgeport.net</a> ·
   <a href="https://docs.forgeport.net">docs</a> ·
-  <a href="https://docs.forgeport.net/docs/porting-guide">porting guide</a>
+  <a href="https://docs.forgeport.net/docs/porting-guide">L2J integration guide</a>
 </p>
 
 ---
 
-Reference code for wiring a Lineage 2 server into Forgeport — a hosted storefront and in-game
-delivery platform for private servers. This repo exists so the code is readable and cloneable
-without an account, not just printed on a doc page.
+Reference code for connecting a Lineage 2 server to Forgeport. The L2J examples use the public
+connector core 2.0 API and keep all source-specific code in one `ForgeportIntegration.java` file.
 
 ## What's here
 
 | Path | What it is |
 | --- | --- |
-| [`l2j/acis-409`](l2j/acis-409) | Complete `GameBridge` implementation for a stock aCis 409 source |
-| [`l2j/mobius-ct26-highfive`](l2j/mobius-ct26-highfive) | Complete `GameBridge` implementation for L2J Mobius CT_2.6 (High Five), verified end-to-end in the game client |
-| [`l2off/portal_delivery`](l2off/portal_delivery) | The delivery queue schema and stored procedures an L2Off extender polls to hand items and skills to a live character |
+| [`l2j/acis-409`](l2j/acis-409) | Complete single-file integration for a stock aCis 409 source |
+| [`l2j/mobius-ct26-highfive`](l2j/mobius-ct26-highfive) | Complete single-file integration for L2J Mobius CT_2.6 (High Five) |
+| [`l2off/portal_delivery`](l2off/portal_delivery) | Delivery queue schema and stored procedures for an L2Off extender |
 
-## What this is not
+## L2J responsibility boundary
 
-- **Not a prebuilt adapter.** On L2J, Forgeport ships the connector core (auth, handshake,
-  heartbeat, protocol) and the `GameBridge` interface — the bridge itself is source-specific code
-  you own, adapted from these examples. Forgeport does not distribute or maintain an aCis or Mobius
-  adapter.
-- **Not certified for your revision.** These were verified against one specific checkout of each
-  pack. A different revision, a modified schema, or a different extender build can differ in ways
-  that are silent from the portal side — test every capability end-to-end, in the game client,
-  before you sell through it.
+Your `ForgeportIntegration.java` supplies only what depends on the game pack:
+
+- database access;
+- password verification and account SQL;
+- character queries and domain-object mapping;
+- live player and game-data lookups;
+- the pack calls that add an item, skill or service.
+
+The connector core supplies the Forgeport-specific behavior:
+
+- connection lifecycle and protocol JSON;
+- capability inference from builder registrations;
+- catalog query matching and ranking;
+- the `portal_command` journal and replay handling;
+- safe delivery order, state transitions and result settlement.
+
+There is no capability string list and no pack-owned command store. A delivery handler validates
+the target and returns a prepared `Delivery.apply(...)`; the core records `APPLYING` before it runs
+the actual game change.
+
+## What these examples are not
+
+- **Not prebuilt adapters.** Copy the closest integration into your source and verify every package
+  name, database column and game API against your exact revision.
+- **Not runtime pack detection.** The code is explicit and type-safe. Forgeport does not use
+  reflection, classpath scanning or pack heuristics.
+- **Not a substitute for an in-game test.** Run Connector check, then verify account linking and one
+  real delivery in the game client before selling through the server.
 
 ## Further reading
 
-The mechanics behind this code, written up as standalone guides on
-[docs.forgeport.net](https://docs.forgeport.net/docs/guides):
-
-- [Delivering items on L2Off without touching the game tables](https://docs.forgeport.net/docs/guides/l2off-delivery-without-touching-tables) —
-  why the `portal_delivery` queue in this repo exists at all
-- [Why a donation panel breaks when the player is online](https://docs.forgeport.net/docs/guides/donation-panel-online-player) —
-  the idempotency journal the `GameBridge` examples are built around
-- [What a donation panel actually costs](https://docs.forgeport.net/docs/guides/donation-panel-real-cost)
-- [Choosing a donation panel for a Lineage 2 server](https://docs.forgeport.net/docs/guides/choosing-a-lineage-2-donation-panel) —
-  where code like this fits among the options
+- [Connect an L2J server](https://docs.forgeport.net/docs/l2j)
+- [Install and integrate L2J](https://docs.forgeport.net/docs/porting-guide)
+- [L2J features](https://docs.forgeport.net/docs/l2j/features)
+- [Delivery safety](https://docs.forgeport.net/docs/architecture#delivery-safety)
+- [Connect an L2Off / PTS server](https://docs.forgeport.net/docs/l2off)
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Use this code in your own server, modified however you need.
+MIT - see [LICENSE](LICENSE). Use this code in your own server and adapt it to your source.

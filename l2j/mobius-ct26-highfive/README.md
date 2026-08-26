@@ -1,15 +1,11 @@
-# Mobius CT_2.6 (High Five) — Forgeport GameBridge example
+# Complete Mobius CT_2.6 High Five integration
 
-A complete `GameBridge` implementation for a stock L2J Mobius CT_2.6 (High Five) checkout: the
-composition class (`MobiusGameBridge.java`) plus every helper it delegates to. This is the exact
-code printed on
-[docs.forgeport.net/docs/examples/mobius-ct26-highfive](https://docs.forgeport.net/docs/examples/mobius-ct26-highfive),
-kept here as real, compilable files instead of a doc page.
+This directory contains one type-safe `ForgeportIntegration.java` for a stock L2J Mobius CT_2.6
+(High Five) checkout. It is the same complete example published in the
+[Forgeport documentation](https://docs.forgeport.net/docs/examples/mobius-ct26-highfive).
 
-Verified end-to-end on a stock Mobius CT_2.6 (High Five) checkout: connector check passed, and
-account linking, item and skill delivery, rename, gender change, unstuck, and account creation were
-all confirmed in the game client. Forgeport does not distribute or maintain a Mobius adapter — this
-is a model to adapt to your own revision, not a drop-in.
+The class contains only Mobius knowledge. Forgeport protocol JSON, capability inference, catalog
+search, command replay and the `portal_command` journal are implemented by the connector core.
 
 ## Baseline assumptions
 
@@ -18,44 +14,32 @@ is a model to adapt to your own revision, not a drop-in.
 - Passwords: SHA-1 digest encoded with Base64
 - Live players: `World.getInstance().getPlayers()`
 - Database: `DatabaseFactory`
-- Grants and character services: online characters only
+- Item, skill and character-service changes: live player APIs
 
-## Capabilities advertised
+## What it registers
 
+- game account verification and creation;
+- online count, account characters and character skills;
+- PvP, PK and level rankings;
+- item and skill catalogs;
+- item and skill delivery;
+- rename, gender change and unstuck;
+- the player-online event used to resume held delivery.
+
+Forgeport advertises the matching capabilities automatically from these registrations.
+
+## Install target
+
+Copy the file to:
+
+```text
+java/org/l2jmobius/gameserver/portal/ForgeportIntegration.java
 ```
-VERIFY_GAME_CREDENTIALS
-CREATE_GAME_ACCOUNT
-GET_SERVER_STATUS
-GET_ONLINE_COUNT
-LIST_ACCOUNT_CHARACTERS
-LIST_CHARACTER_SKILLS
-LIST_RANKINGS
-SEARCH_GAME_CATALOG
-SEARCH_SKILL_CATALOG
-DELIVER_ITEM_GRANT
-DELIVER_SKILL_GRANT
-CHARACTER_SERVICES
-PLAYER_ONLINE_EVENT
-UNSTUCK_CHARACTER
-```
 
-## Files
+Add `portal-connector-core-2.0.0.jar` and `minimal-json-0.9.5.jar` to the build and runtime
+classpath. Download the generated `portal.properties` from Forgeport Admin and place it in the
+game-server configuration directory; do not commit its token here.
 
-| File | Responsibility |
-| --- | --- |
-| `MobiusGameBridge.java` | The composition class — implements `GameBridge`, delegates to everything below |
-| `CharacterLister.java` | `LIST_ACCOUNT_CHARACTERS` |
-| `CharacterRows.java` | Shared row-mapping helper used by the listers |
-| `CharacterSkillLister.java` | `LIST_CHARACTER_SKILLS` |
-| `RankingLister.java` | `LIST_RANKINGS` |
-| `GameCredentialVerifier.java` | `VERIFY_GAME_CREDENTIALS` |
-| `GameAccountCreator.java` | `CREATE_GAME_ACCOUNT` |
-| `CatalogSearcher.java` | `SEARCH_GAME_CATALOG` |
-| `SkillCatalogSearcher.java` | `SEARCH_SKILL_CATALOG` |
-| `SkillData.java` | Skill catalog accessor used by the skill delivery and search paths |
-| `Unstucker.java` | `UNSTUCK_CHARACTER` |
-| `PortalCommandStore.java` | The replay-safe grant journal (`APPLYING` → `APPLIED`) |
-| `GrantApplier.java` | `DELIVER_ITEM_GRANT`, `DELIVER_SKILL_GRANT`, and `CHARACTER_SERVICES` |
-
-Wire it up per [the porting guide](https://docs.forgeport.net/docs/porting-guide) and
-[Architecture](https://docs.forgeport.net/docs/architecture).
+Wire the startup, EnterWorld and shutdown calls shown in the
+[complete documentation](https://docs.forgeport.net/docs/examples/mobius-ct26-highfive), then build
+and run a real in-game delivery test.

@@ -1,13 +1,11 @@
-# aCis 409 — Forgeport GameBridge example
+# Complete aCis 409 integration
 
-A complete `GameBridge` implementation for a stock aCis 409 source: the composition class
-(`AcisGameBridge.java`) plus every helper it delegates to. This is the exact code printed on
-[docs.forgeport.net/docs/examples/acis-409](https://docs.forgeport.net/docs/examples/acis-409),
-kept here as real, compilable files instead of a doc page.
+This directory contains one type-safe `ForgeportIntegration.java` for a stock aCis 409 source. It
+is the same complete example published in the
+[Forgeport documentation](https://docs.forgeport.net/docs/examples/acis-409).
 
-Forgeport does not distribute or maintain an aCis adapter — this is a model to adapt to your own
-revision, not a drop-in. Verify every API and database call against your exact source before
-deployment.
+The class contains only aCis knowledge. Forgeport protocol JSON, capability inference, catalog
+search, command replay and the `portal_command` journal are implemented by the connector core.
 
 ## Baseline assumptions
 
@@ -15,50 +13,33 @@ deployment.
 - Character identifier: `characters.obj_Id`
 - Passwords: aCis bcrypt
 - Live players: `World.getInstance().getPlayers()`
-- Database: the aCis connection pool
-- Grants and character services: online characters only
+- Database: `ConnectionPool`
+- Item, skill and character-service changes: live player APIs
 
-## Capabilities advertised
+## What it registers
 
-```
-VERIFY_GAME_CREDENTIALS
-CREATE_GAME_ACCOUNT
-GET_SERVER_STATUS
-GET_ONLINE_COUNT
-LIST_ACCOUNT_CHARACTERS
-LIST_CHARACTER_SKILLS
-LIST_RANKINGS
-SEARCH_GAME_CATALOG
-SEARCH_SKILL_CATALOG
-DELIVER_ITEM_GRANT
-DELIVER_SKILL_GRANT
-CHARACTER_SERVICES
-PLAYER_ONLINE_EVENT
-UNSTUCK_CHARACTER
-```
+- game account verification and creation;
+- online count, account characters and character skills;
+- PvP, PK and level rankings;
+- item and skill catalogs;
+- item and skill delivery;
+- rename, gender change and unstuck;
+- the player-online event used to resume held delivery.
 
-## Files
-
-| File | Responsibility |
-| --- | --- |
-| `AcisGameBridge.java` | The composition class — implements `GameBridge`, delegates to everything below |
-| `CharacterLister.java` | `LIST_ACCOUNT_CHARACTERS` |
-| `CharacterSkillLister.java` | `LIST_CHARACTER_SKILLS` |
-| `RankingLister.java` | `LIST_RANKINGS` |
-| `GameCredentialVerifier.java` | `VERIFY_GAME_CREDENTIALS` |
-| `GameAccountCreator.java` | `CREATE_GAME_ACCOUNT` |
-| `CatalogSearcher.java` | `SEARCH_GAME_CATALOG` |
-| `SkillCatalogSearcher.java` | `SEARCH_SKILL_CATALOG` |
-| `Unstucker.java` | `UNSTUCK_CHARACTER` |
-| `PortalCommandStore.java` | The replay-safe grant journal (`APPLYING` → `APPLIED`) |
-| `GrantApplier.java` | `DELIVER_ITEM_GRANT`, `DELIVER_SKILL_GRANT`, and `CHARACTER_SERVICES` |
+Forgeport advertises the matching capabilities automatically from these registrations.
 
 ## Install target
 
-```
-aCis_gameserver/java/net/sf/l2j/gameserver/portal/AcisGameBridge.java
-```
-(and the rest of these files alongside it, same package.)
+Copy the file to:
 
-Wire it up per [the porting guide](https://docs.forgeport.net/docs/porting-guide) and
-[Architecture](https://docs.forgeport.net/docs/architecture).
+```text
+aCis_gameserver/java/net/sf/l2j/gameserver/portal/ForgeportIntegration.java
+```
+
+Add `portal-connector-core-2.0.0.jar` and `minimal-json-0.9.5.jar` to the build and runtime
+classpath. Download the generated `portal.properties` from Forgeport Admin and place it in the
+game-server configuration directory; do not commit its token here.
+
+Wire the startup, EnterWorld and shutdown calls shown in the
+[complete documentation](https://docs.forgeport.net/docs/examples/acis-409), then build and run a
+real in-game delivery test.
