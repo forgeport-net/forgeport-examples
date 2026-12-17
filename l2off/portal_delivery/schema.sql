@@ -1,6 +1,6 @@
 -- portal_delivery queue: the handoff between the Forgeport L2Off connector and
 -- your extender. See ../README.md and the full write-up at
--- https://docs.forgeport.net/docs/l2off#delivery-goes-through-the-game-server
+-- https://docs.forgeport.net/docs/l2off/delivery
 --
 -- Both procedures must be created with QUOTED_IDENTIFIER ON — see the warning
 -- in README.md. CacheD's ODBC connection runs with it OFF, and the filtered

@@ -7,7 +7,7 @@ an L2Off (retail-binary) server therefore has to be a handoff into the game serv
 database write, which is what this queue is for.
 
 Full write-up, including why an SQL insert silently fails and the three-way pending/expired/refused
-decision tree: [docs.forgeport.net/docs/l2off](https://docs.forgeport.net/docs/l2off#delivery-goes-through-the-game-server).
+decision tree: [docs.forgeport.net/docs/l2off/delivery](https://docs.forgeport.net/docs/l2off/delivery).
 
 ## How it works
 

@@ -36,7 +36,7 @@ Copy the file to:
 aCis_gameserver/java/net/sf/l2j/gameserver/portal/ForgeportIntegration.java
 ```
 
-Add `portal-connector-core-2.0.0.jar` and `minimal-json-0.9.5.jar` to the build and runtime
+Add `portal-connector-core-2.5.0.jar` and `minimal-json-0.9.5.jar` to the build and runtime
 classpath. Download the generated `portal.properties` from Forgeport Admin and place it in the
 game-server configuration directory; do not commit its token here.
 

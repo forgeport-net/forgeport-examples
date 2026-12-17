@@ -47,7 +47,7 @@ import net.forgeport.connector.model.UnstuckResult;
 
 public final class ForgeportIntegration
 {
-	private static final String CHARACTER_COLUMNS = "c.charId, c.char_name, c.level, c.classid, c.race, c.sex, c.online, c.pvpkills, c.pkkills, cl.clan_name";
+	private static final String CHARACTER_COLUMNS = "c.charId, c.char_name, c.level, c.classid, c.race, c.sex, c.online, c.pvpkills, c.pkkills, cl.clan_name, c.createDate";
 	private static final String CHARACTER_JOIN = "characters c LEFT JOIN clan_data cl ON cl.clan_id = c.clanid";
 	private static final GameRace[] RACES =
 	{
@@ -210,7 +210,8 @@ public final class ForgeportIntegration
 			(World.getInstance().getPlayer(characterId) != null) || rs.getInt("online") == 1,
 			Math.max(0, rs.getInt("pvpkills")),
 			Math.max(0, rs.getInt("pkkills")),
-			rs.getString("clan_name"));
+			rs.getString("clan_name"),
+			rs.getDate("createDate") == null ? null : rs.getDate("createDate").toLocalDate().atStartOfDay(java.time.ZoneOffset.UTC).toInstant());
 	}
 
 	private static boolean ownsCharacter(Connection con, String account, int characterId) throws Exception

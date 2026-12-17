@@ -209,7 +209,10 @@ public final class ForgeportIntegration
 			rs.getInt("online") == 1,
 			Math.max(0, rs.getInt("pvpkills")),
 			Math.max(0, rs.getInt("pkkills")),
-			rs.getString("clan_name"));
+			rs.getString("clan_name"),
+			// aCis stores no creation date. Add one (ALTER TABLE characters ADD createDate DATETIME
+			// NOT NULL DEFAULT CURRENT_TIMESTAMP) and map it here, or referral level rewards stay unpaid.
+			null);
 	}
 
 	private static boolean ownsCharacter(Connection con, String account, int characterId) throws Exception
@@ -340,7 +343,7 @@ public final class ForgeportIntegration
 		final Item template = ItemData.getInstance().getTemplate(grant.itemId());
 		if (grant.enchantLevel() <= 0 || template.isStackable())
 		{
-			player.addItem(grant.itemId(), grant.count(), true);
+			player.addItem(grant.itemId(), Math.toIntExact(grant.count()), true);
 			return;
 		}
 		for (int i = 0; i < grant.count(); i++)
