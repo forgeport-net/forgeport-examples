@@ -12,7 +12,7 @@
 ---
 
 Reference code for connecting a Lineage 2 server to Forgeport. The L2J examples use the public
-connector core 2.5 API and keep all source-specific code in one `ForgeportIntegration.java` file.
+connector core 2.6 API and keep all source-specific code in one `ForgeportIntegration.java` file.
 
 ## What's here
 

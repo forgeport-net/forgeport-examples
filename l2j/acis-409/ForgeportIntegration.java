@@ -34,6 +34,7 @@ import net.forgeport.connector.Delivery;
 import net.forgeport.connector.Forgeport;
 import net.forgeport.connector.PortalConfig;
 import net.forgeport.connector.model.CharacterSkill;
+import net.forgeport.connector.model.ChangePasswordResult;
 import net.forgeport.connector.model.CreateAccountResult;
 import net.forgeport.connector.model.CredentialsResult;
 import net.forgeport.connector.model.DeliveryTarget;
@@ -71,6 +72,7 @@ public final class ForgeportIntegration
 			.onlineCount(() -> World.getInstance().getPlayers().size())
 			.credentials(ForgeportIntegration::verifyCredentials)
 			.accountCreation(ForgeportIntegration::createAccount)
+			.passwordChange(ForgeportIntegration::changePassword)
 			.characters(ForgeportIntegration::listCharacters)
 			.characterSkills(ForgeportIntegration::listCharacterSkills)
 			.rankings(ForgeportIntegration::listRankings)
@@ -110,6 +112,17 @@ public final class ForgeportIntegration
 					? CredentialsResult.VALID
 					: CredentialsResult.INVALID;
 			}
+		}
+	}
+
+	private static ChangePasswordResult changePassword(String account, String password) throws Exception
+	{
+		try (Connection con = ConnectionPool.getConnection();
+			PreparedStatement ps = con.prepareStatement("UPDATE accounts SET password = ? WHERE login = ?"))
+		{
+			ps.setString(1, BCrypt.hashPw(password));
+			ps.setString(2, account);
+			return ps.executeUpdate() == 1 ? ChangePasswordResult.CHANGED : ChangePasswordResult.NOT_FOUND;
 		}
 	}
 
